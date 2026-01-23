@@ -14,7 +14,6 @@ export const AppRoutes = () => {
                 <Route path="/" element={<Navigate to={ROUTES.ITEMS} replace />} />
                 <Route path={ROUTES.ITEM_DETAIL} element={<ItemDetailPage />} />
                 <Route path={ROUTES.ITEM_NEW} element={<AddItemPage />} />
-
                 <Route path={ROUTES.ITEM_EDIT} element={<EditItemPage />} />
 
                 {/* putting it after all item routs for avoid conflicts */}

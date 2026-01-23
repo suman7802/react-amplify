@@ -2,6 +2,7 @@ import type { ItemFilters } from '@/features/items/hooks/useItemFilters';
 import type { Item } from '@/features/items/schemas/item.schema';
 import { amplifyClient } from '@/lib/amplifyClient';
 import type { PartialDeep } from 'type-fest';
+import { uploadData, remove } from 'aws-amplify/storage';
 
 export class ProductService {
     /**
@@ -44,8 +45,6 @@ export class ProductService {
             if (errors) {
                 throw new Error(errors[0].message);
             }
-
-            console.log('product fetched: ', data);
 
             return data;
         } catch (error) {
@@ -116,6 +115,39 @@ export class ProductService {
         } catch (error) {
             console.error('❌ Delete product error:', error);
             throw error;
+        }
+    }
+
+    /**
+     * Uploads a product image to a predictable S3 path
+     * Path: products/{productId}/main.webp
+     */
+    async uploadProductImage(productId: string, file: Blob) {
+        try {
+            const result = await uploadData({
+                path: `products/${productId}/main.webp`,
+                data: file,
+                options: {
+                    contentType: 'image/webp',
+                },
+            }).result;
+
+            console.log('✅ Image uploaded to S3:', result);
+            return result;
+        } catch (error) {
+            console.error('❌ S3 Upload Error:', error);
+            throw error;
+        }
+    }
+
+    /**
+     * Optional: Delete the folder/image when a product is removed
+     */
+    async deleteProductImage(productId: string) {
+        try {
+            await remove({ path: `products/${productId}/main.webp` });
+        } catch (error) {
+            console.error('❌ S3 Delete Error:', error);
         }
     }
 }

@@ -1,16 +1,18 @@
 import { Link } from 'react-router-dom';
 import { ROUTE_BUILDERS } from '@/routes/routes.constants';
 import type { Item } from '../schemas/item.schema';
+import { getPublicImageUrl } from '@/lib/utils';
 
 export const ItemCard = ({ item }: { item: Item }) => {
-    const stringId = String(item.id);
+    const imageUrl = getPublicImageUrl(item.id!);
+
     return (
-        <Link to={ROUTE_BUILDERS.itemDetail(stringId)} className="block group">
+        <Link to={ROUTE_BUILDERS.itemDetail(item.id!)} className="block group">
             <div className="flex items-center gap-3 p-3 hover:bg-gray-200 rounded-lg bg-gray-100 transition-colors">
                 {/* Small square image */}
                 <div className="w-20 h-20 shrink-0">
                     <div className="w-full h-full bg-linear-to-br from-gray-50 to-gray-100 rounded overflow-hidden">
-                        <img src={item.imageUrl} alt={item.name} className="w-full h-full object-cover" />
+                        <img src={imageUrl} alt={item.name} className="w-full h-full object-cover" />
                     </div>
                 </div>
 

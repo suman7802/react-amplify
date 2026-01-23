@@ -7,7 +7,6 @@ const productSchema = a.schema({
             category: a.string().required(),
             price: a.float().required(),
             description: a.string(),
-            imageUrl: a.string(),
             stock: a.integer().required().default(0),
         })
         .authorization((allow) => [

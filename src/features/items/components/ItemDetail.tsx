@@ -13,22 +13,23 @@ import {
     AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 
-import { ItemImageGallery } from './ItemImageGallery';
+import { ItemImage } from './ItemImage';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 import { useDeleteItem } from '../hooks/useDeleteItem';
 import toast from 'react-hot-toast';
 import type { Item } from '../schemas/item.schema';
+import { getPublicImageUrl } from '@/lib/utils';
 
 export const ItemDetail = ({ item }: { item: Item }) => {
-    const imageUrls = [item.imageUrl || ''];
     const navigate = useNavigate();
 
+    const imageUrl = getPublicImageUrl(item.id!);
     const { mutate, isPending } = useDeleteItem();
 
     const onConfirmDelete = () => {
-        mutate(item.id || '', {
+        mutate(item.id!, {
             onSuccess: () => {
                 toast.success('Item deleted successfully');
                 navigate('/items');
@@ -48,7 +49,7 @@ export const ItemDetail = ({ item }: { item: Item }) => {
             <div className="grid lg:grid-cols-2 gap-8">
                 {/* Left Column - Images */}
                 <div>
-                    <ItemImageGallery images={imageUrls} alt={item.name} />
+                    <ItemImage image={imageUrl} alt={item.name} />
                 </div>
 
                 {/* Right Column - Details */}

@@ -83,21 +83,6 @@ export const EditItemForm = ({ onSubmit, isSubmitting, form }: EditItemFormProps
 
                 <FormField
                     control={form.control}
-                    name="imageUrl"
-                    render={({ field }) => (
-                        <FormItem>
-                            <FormLabel>Image URL</FormLabel>
-                            <FormControl>
-                                <Input placeholder="https://example.com/image.jpg" {...field} />
-                            </FormControl>
-                            <FormDescription>The URL of the item's image.</FormDescription>
-                            <FormMessage />
-                        </FormItem>
-                    )}
-                />
-
-                <FormField
-                    control={form.control}
                     name="stock"
                     render={({ field }) => (
                         <FormItem>

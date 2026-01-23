@@ -11,7 +11,7 @@ export const ItemDetailPage = () => {
     const navigate = useNavigate();
     const { id } = useParams<{ id: string }>();
 
-    const { data: item, isLoading, error } = useItem(id || '');
+    const { data: item, isLoading, error } = useItem(id!);
 
     const handleBack = () => {
         navigate(-1);

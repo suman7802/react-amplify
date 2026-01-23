@@ -4,8 +4,8 @@ import { useItems } from './useItems';
 export const useItemList = () => {
     const [searchParams, setSearchParams] = useSearchParams();
 
-    const query = searchParams.get('query') || '';
-    const nextToken = searchParams.get('nextToken') || '';
+    const query = searchParams.get('query')!;
+    const nextToken = searchParams.get('nextToken')!;
     const limit = parseInt(searchParams.get('limit') || '10', 10);
 
     const { data, isLoading, error } = useItems({ query, nextToken, limit });
