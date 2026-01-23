@@ -1,14 +1,21 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import App from "./App.tsx";
-import "./index.css";
-import { Amplify } from "aws-amplify";
-import outputs from "../amplify_outputs.json";
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import { Amplify } from 'aws-amplify';
+
+import './index.css';
+import { AppProviders } from './app/providers';
+import outputs from '../amplify_outputs.json';
+import { App } from './app/App';
 
 Amplify.configure(outputs);
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
+createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+        <BrowserRouter>
+            <AppProviders>
+                <App />
+            </AppProviders>
+        </BrowserRouter>
+    </StrictMode>
 );
